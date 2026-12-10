@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Retorno do Mercado Livre</title>
+<style>body{font-family:Segoe UI,system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.5;color:#222}
+textarea{width:100%;height:80px}</style></head><body>
+<h1>Conectando ao Agente Mercado Livre…</h1>
+<p id="msg">Enviando a autorização para o agente no seu computador.</p>
+<div id="manual" style="display:none"><p>Se nada acontecer em alguns segundos, copie o endereço abaixo e cole na página do agente que está aberta no seu navegador:</p>
+<textarea id="url" readonly></textarea></div>
+<script>
+  // Esta página não guarda nem envia dados para nenhum servidor: só repassa o código para o agente local (127.0.0.1).
+  var q = location.search;
+  document.getElementById('url').value = location.href;
+  if (/[?&]code=/.test(q)) { setTimeout(function(){ document.getElementById('manual').style.display='block'; }, 4000); location.replace('http://127.0.0.1:8765/retorno' + q); }
+  else { document.getElementById('msg').textContent = 'Esta página só é usada para conectar contas ao Agente Mercado Livre.'; }
+</script></body></html>
